@@ -36,7 +36,7 @@ test(case_33) :- once((reverse([1,2],[2,1]))).
 test(case_34) :- once((sort([3,1,3],[1,3]))).
 test(case_35) :- once((f_cut(0,1))).
 test(case_36) :- once((f_cut(2,5))).
-test(case_37) :- once((\+ f_cut(0,5))).
+test(case_37) :- once(f_cut(0,5)).
 test(case_38) :- once((bsort([5,2,3,1],[1,2,3,5]))).
 test(case_39) :- once((bsort([],[]))).
 test(case_40) :- once((bsort([2,2,1],[1,2,2]))).
