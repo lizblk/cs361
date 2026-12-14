@@ -1,0 +1,185 @@
+Standard ML of New Jersey [Version 2026.3; 64-bit; October 19, 2026]
+- [opening functions.sml]
+val f = <fn> : real * real -> real
+val three = 3 : int
+val five = 5 : int
+val double = <fn> : int -> int
+val max = <fn> : int * int * int -> int
+val factorial = <fn> : int -> int
+val gcd = <fn> : int * int -> int
+val t1 = (1,2,3) : int * int * int
+val t2 = (4,(5.0,6)) : int * (real * int)
+val t3 = (7,8.0,"nine") : int * real * string
+functions.sml:12.23 Warning: calling polyEqual
+val concat = <fn> : ''a list * ''a list -> ''a list
+functions.sml:13.20 Warning: calling polyEqual
+val length = <fn> : ''a list -> int
+val doubleall = <fn> : int list -> int list
+functions.sml:15.21 Warning: calling polyEqual
+val reverse = <fn> : ''a list -> ''a list
+val reverse1 = <fn> : 'a list -> 'a list
+val fact = <fn> : int -> int
+functions.sml:18.22 Warning: calling polyEqual
+val apply = <fn> : (''a -> 'b) * ''a list -> 'b list
+val square = <fn> : int -> int
+val exp = <fn> : int * int -> int
+val exp1 = <fn> : int -> int -> int
+val power3 = <fn> : int -> int
+val power10 = <fn> : int -> int
+datatype Nat = Suc of Nat | Zero
+val plus = <fn> : Nat -> Nat -> Nat
+val times = <fn> : Nat -> Nat -> Nat
+val natint = <fn> : Nat -> int
+val intnat = <fn> : int -> Nat
+datatype 'a BinaryTree = bt of 'a * 'a BinaryTree * 'a BinaryTree | btempty
+val lookup = <fn> : int BinaryTree * int -> bool
+val inorder = <fn> : 'a BinaryTree -> 'a list
+val preorder = <fn> : 'a BinaryTree -> 'a list
+val postorder = <fn> : 'a BinaryTree -> 'a list
+val left_subtree = <fn> : 'a BinaryTree -> 'a BinaryTree
+val right_subtree = <fn> : 'a BinaryTree -> 'a BinaryTree
+exception label_has_nil_argument
+val label = <fn> : 'a BinaryTree -> 'a
+val Tree =
+  bt
+    (2,btempty,
+     bt (3,btempty,bt (7,bt (6,bt (5,btempty,btempty),btempty),bt (8,btempty,btempty))))
+  : int BinaryTree
+val Tree1 = bt (3,btempty,btempty) : int BinaryTree
+val Tree2 = bt (5,bt (1,btempty,btempty),btempty) : int BinaryTree
+val Tree3 = bt (7,bt (4,btempty,btempty),bt (12,btempty,btempty)) : int BinaryTree
+val leaf = <fn> : 'a -> 'a BinaryTree
+val Tree4 =
+  bt
+    ("*",
+     bt
+       ("/",bt ("-",bt ("7",btempty,btempty),bt ("a",btempty,btempty)),
+        bt ("5",btempty,btempty)),
+     bt
+       ("exp",bt ("+",bt ("a",btempty,btempty),bt ("b",btempty,btempty)),
+        bt ("3",btempty,btempty))) : string BinaryTree
+val Expression =
+  bt
+    ("+",
+     bt
+       ("*",bt ("+",bt ("2",btempty,btempty),bt ("5",btempty,btempty)),
+        bt ("*",bt ("3",btempty,btempty),bt ("4",btempty,btempty))),
+     bt ("*",bt ("1",btempty,btempty),bt ("6",btempty,btempty))) : string BinaryTree
+val it = () : unit
+[opening exercises.sml]
+val intReal = (2,3.5) : int * real
+val tupleToInt = <fn> : int * real -> int
+val boolList = [true,false] : bool list
+val boolLists = [[true],[false,true]] : bool list list
+val exerciseF = <fn> : int * real -> real
+val fib = <fn> : int -> int
+val add5 = <fn> : int list -> int list
+val add5map = <fn> : int list -> int list
+val it = () : unit
+val passed = ref 0 : int ref
+val failed = ref 0 : int ref
+val check = <fn> : string -> bool -> unit
+PASS arithmetic 1
+PASS arithmetic 2
+PASS arithmetic 3
+PASS arithmetic 4
+PASS arithmetic 5
+PASS arithmetic 6
+PASS arithmetic 7
+PASS arithmetic 8
+PASS double 1
+PASS double 2
+PASS double 3
+PASS max 1
+PASS max 2
+PASS max 3
+PASS max 4
+PASS factorial 1
+PASS factorial 2
+PASS factorial 3
+PASS factorial 4
+PASS factorial 5
+PASS gcd 1
+PASS gcd 2
+PASS gcd 3
+PASS gcd 4
+PASS gcd 5
+PASS gcd 6
+PASS tuple 1
+PASS tuple 2
+PASS tuple 3
+PASS tuple 4
+PASS lists 1
+PASS lists 2
+PASS lists 3
+PASS lists 4
+PASS lists 5
+PASS lists 6
+PASS lists 7
+PASS lists 8
+PASS lists 9
+PASS lists 10
+PASS lists 11
+PASS concat 1
+PASS concat 2
+PASS concat 3
+PASS concat 4
+PASS concat 5
+PASS length 1
+PASS length 2
+PASS length 3
+PASS doubleall 1
+PASS doubleall 2
+PASS doubleall 3
+PASS reverse 1
+PASS reverse 2
+PASS reverse 3
+PASS reverse 4
+PASS reverse 5
+PASS higher order 1
+PASS higher order 2
+PASS higher order 3
+PASS higher order 4
+PASS higher order 5
+PASS exponent 1
+PASS exponent 2
+PASS exponent 3
+PASS exponent 4
+PASS exponent 5
+PASS Nat 1
+PASS Nat 2
+PASS Nat 3
+PASS Nat 4
+PASS Nat 5
+PASS Nat 6
+PASS lookup 1
+PASS lookup 2
+PASS lookup 3
+PASS lookup 4
+PASS lookup 5
+PASS lookup 6
+PASS traversal 1
+PASS traversal 2
+PASS traversal 3
+PASS traversal 4
+PASS traversal 5
+PASS traversal 6
+PASS traversal 7
+PASS traversal 8
+PASS traversal 9
+PASS traversal 10
+PASS traversal 11
+PASS traversal 12
+PASS exercises 1
+PASS exercises 2
+PASS exercises 3
+PASS exercises 4
+PASS exercises 5
+PASS exercises 6
+PASS exercises 7
+PASS exercises 8
+PASS exercises 9
+PASS exercises 10
+PASS exercises 11
+PASS exercises 12
+TOTAL: 103 passed, 0 failed
